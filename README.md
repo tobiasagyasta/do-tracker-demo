@@ -17,7 +17,7 @@ Untuk showcase invoice gabungan, buka `/invoices/new`, pilih customer **PT Karya
 
 - Dashboard ringkas untuk status DO, outstanding, penjualan, dan margin operasional.
 - DO Tracker untuk mencari, memfilter, dan membuka detail Delivery Order.
-- Mitra Management Demo untuk master data Mitra berbasis state lokal.
+- Mitra Management Demo untuk master data Rikoerbasis state lokal.
 - DO Lifecycle untuk simulasi pembayaran Mitra, pembuatan invoice, dan pembayaran Tambang.
 - Invoice Maker untuk memilih transaksi dari beberapa Delivery Order milik satu customer.
 - Invoice PDF berbasis `jsPDF` dan `jspdf-autotable`.

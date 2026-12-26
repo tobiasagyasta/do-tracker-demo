@@ -7,7 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { formatTonnage } from "@/lib/delivery-orders";
 import { formatDateID, formatRupiah } from "@/lib/format";
-import { canGeneratePaymentProof, getPaymentProofNumber } from "@/lib/payment-proof";
+import {
+  canGeneratePaymentProof,
+  getPaymentProofNumber,
+} from "@/lib/payment-proof";
 import { downloadPaymentProofPdf } from "@/lib/pdf/payment-proof-pdf";
 import { cn } from "@/lib/utils";
 import type { DeliveryOrder } from "@/types/delivery-order";
@@ -24,9 +27,12 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
           Bukti pembayaran belum tersedia.
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Pembayaran ke mitra belum tercatat untuk Delivery Order ini.
+          Pembayaran ke Rikoelum tercatat untuk Delivery Order ini.
         </p>
-        <Link href={`/delivery-orders/${order.id}`} className={cn(buttonVariants(), "mt-5")}>
+        <Link
+          href={`/delivery-orders/${order.id}`}
+          className={cn(buttonVariants(), "mt-5")}
+        >
           Kembali ke Detail DO
         </Link>
       </section>
@@ -44,7 +50,11 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
           Kembali ke DO
         </Link>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" onClick={() => window.print()}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => window.print()}
+          >
             <Printer />
             Print
           </Button>
@@ -67,9 +77,14 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
               BUKTI PEMBAYARAN MITRA
             </h1>
             <p className="mt-2 text-sm">
-              No Bukti: <span className="font-semibold">{getPaymentProofNumber(order)}</span>
+              No Bukti:{" "}
+              <span className="font-semibold">
+                {getPaymentProofNumber(order)}
+              </span>
             </p>
-            <p className="text-sm">Tanggal Bayar: {formatDateID(order.partnerPaidAt)}</p>
+            <p className="text-sm">
+              Tanggal Bayar: {formatDateID(order.partnerPaidAt)}
+            </p>
           </div>
         </header>
 
@@ -78,8 +93,14 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
             <h3 className="font-semibold">Informasi Mitra</h3>
             <div className="mt-3 space-y-2 text-sm">
               <InfoLine label="Nama Mitra" value={order.partnerName} />
-              <InfoLine label="No Invoice Mitra" value={order.partnerInvoiceNumber} />
-              <InfoLine label="Tanggal Pembayaran" value={formatDateID(order.partnerPaidAt)} />
+              <InfoLine
+                label="No Invoice Mitra"
+                value={order.partnerInvoiceNumber}
+              />
+              <InfoLine
+                label="Tanggal Pembayaran"
+                value={formatDateID(order.partnerPaidAt)}
+              />
               <InfoLine label="No DO" value={order.doNumber} />
             </div>
           </div>
@@ -102,8 +123,14 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
             <InfoMini label="Nama Pengemudi" value={order.driverName} />
             <InfoMini label="Tambang Asal" value={order.originMine} />
             <InfoMini label="Pelabuhan Tujuan" value={order.destinationPort} />
-            <InfoMini label="Tanggal Muat" value={formatDateID(order.loadingDate)} />
-            <InfoMini label="Tanggal Bongkar" value={formatDateID(order.unloadingDate)} />
+            <InfoMini
+              label="Tanggal Muat"
+              value={formatDateID(order.loadingDate)}
+            />
+            <InfoMini
+              label="Tanggal Bongkar"
+              value={formatDateID(order.unloadingDate)}
+            />
             <InfoMini label="Tonase" value={formatTonnage(order.tonnage)} />
           </div>
         </section>
@@ -113,12 +140,31 @@ export function PaymentProofDocument({ order }: PaymentProofDocumentProps) {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-sm">
               <tbody>
-                <PaymentRow label="Harga Angkut" value={formatRupiah(order.transportPrice)} />
-                <PaymentRow label="Uang Jalan" value={formatRupiah(order.roadMoney)} />
-                <PaymentRow label="Uang Pijak Gas" value={formatRupiah(order.gasMoney)} />
-                <PaymentRow label="PPh 23" value={`-${formatRupiah(order.partnerPph23)}`} />
-                <PaymentRow label="Total Pembelian" value={formatRupiah(order.purchaseTotal)} />
-                <PaymentRow label="Total Dibayar" value={formatRupiah(order.purchaseTotal)} strong />
+                <PaymentRow
+                  label="Harga Angkut"
+                  value={formatRupiah(order.transportPrice)}
+                />
+                <PaymentRow
+                  label="Uang Jalan"
+                  value={formatRupiah(order.roadMoney)}
+                />
+                <PaymentRow
+                  label="Uang Pijak Gas"
+                  value={formatRupiah(order.gasMoney)}
+                />
+                <PaymentRow
+                  label="PPh 23"
+                  value={`-${formatRupiah(order.partnerPph23)}`}
+                />
+                <PaymentRow
+                  label="Total Pembelian"
+                  value={formatRupiah(order.purchaseTotal)}
+                />
+                <PaymentRow
+                  label="Total Dibayar"
+                  value={formatRupiah(order.purchaseTotal)}
+                  strong
+                />
               </tbody>
             </table>
           </div>

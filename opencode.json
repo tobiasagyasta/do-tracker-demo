@@ -3,12 +3,18 @@
   "mcp": {
     "shadcn": {
       "type": "local",
-      "command": [
-        "npx",
-        "shadcn@latest",
-        "mcp"
-      ],
+      "command": ["npx", "shadcn@latest", "mcp"],
       "enabled": true
+    },
+    "servers": {
+      "mobbin": {
+        "type": "remote",
+        "url": "https://api.mobbin.com/mcp"
+      },
+      "glide_docs": {
+        "type": "remote",
+        "url": "https://docs.grid.glideapps.com/~gitbook/mcp"
+      }
     }
   }
 }
