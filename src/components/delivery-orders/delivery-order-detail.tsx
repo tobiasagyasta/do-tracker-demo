@@ -44,7 +44,10 @@ interface DeliveryOrderDetailProps {
     id: string,
     updates: Partial<DeliveryOrderTransaction>,
   ) => StoreActionResult<DeliveryOrderTransaction>;
-  onMarkInvoicePaid: (id: string, paymentDate: string) => StoreActionResult<SalesInvoice>;
+  onMarkInvoicePaid: (
+    id: string,
+    paymentDate: string,
+  ) => StoreActionResult<SalesInvoice>;
 }
 
 export function DeliveryOrderDetail({
@@ -56,7 +59,10 @@ export function DeliveryOrderDetail({
 }: DeliveryOrderDetailProps) {
   const [toastMessage, setToastMessage] = useState("");
   const totals = getTransactionTotals(transactions);
-  const aggregateStatus = deriveAggregateDeliveryOrderStatus(transactions, invoices);
+  const aggregateStatus = deriveAggregateDeliveryOrderStatus(
+    transactions,
+    invoices,
+  );
   const orderInvoices = invoices.filter((invoice) =>
     invoice.lines.some((line) => line.deliveryOrderId === order.id),
   );
@@ -68,15 +74,22 @@ export function DeliveryOrderDetail({
     });
 
     setToastMessage(
-      result.ok ? "Pembayaran mitra berhasil dicatat." : `Gagal mencatat pembayaran: ${result.reason}`,
+      result.ok
+        ? "Pembayaran Rikoerhasil dicatat."
+        : `Gagal mencatat pembayaran: ${result.reason}`,
     );
   }
 
   function handleInvoicePaid(invoiceId: string) {
-    const result = onMarkInvoicePaid(invoiceId, new Date().toISOString().slice(0, 10));
+    const result = onMarkInvoicePaid(
+      invoiceId,
+      new Date().toISOString().slice(0, 10),
+    );
 
     setToastMessage(
-      result.ok ? "Pembayaran customer berhasil dicatat." : `Gagal mencatat pembayaran: ${result.reason}`,
+      result.ok
+        ? "Pembayaran customer berhasil dicatat."
+        : `Gagal mencatat pembayaran: ${result.reason}`,
     );
   }
 
@@ -99,7 +112,9 @@ export function DeliveryOrderDetail({
       <section className="rounded-lg border bg-card p-5 shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-sm font-medium text-muted-foreground">Delivery Order</p>
+            <p className="text-sm font-medium text-muted-foreground">
+              Delivery Order
+            </p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
                 {order.doNumber}
@@ -107,14 +122,20 @@ export function DeliveryOrderDetail({
               <AggregateStatusBadge status={aggregateStatus} />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              Status parent dihitung dari {transactions.length} transaksi agar tidak menyesatkan saat status anak berbeda.
+              Status parent dihitung dari {transactions.length} transaksi agar
+              tidak menyesatkan saat status anak berbeda.
             </p>
           </div>
           <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2 lg:min-w-[520px]">
-            <HeaderFact icon={<Truck className="size-4" />} value={`${transactions.length} transaksi`} />
+            <HeaderFact
+              icon={<Truck className="size-4" />}
+              value={`${transactions.length} transaksi`}
+            />
             <HeaderFact value={order.partnerName} />
             <HeaderFact value={order.customerName} />
-            <HeaderFact value={`${order.originMine} -> ${order.destinationPort}`} />
+            <HeaderFact
+              value={`${order.originMine} -> ${order.destinationPort}`}
+            />
           </div>
         </div>
       </section>
@@ -128,16 +149,39 @@ export function DeliveryOrderDetail({
           <InfoRow label="Destination" value={order.destinationPort} />
         </InfoCard>
         <InfoCard title="Default Tarif">
-          <InfoRow label="Tarif Jual / Ton" value={formatRupiah(order.defaultRates?.salesRatePerTon ?? 0)} />
-          <InfoRow label="Uang Jalan / Rit" value={formatRupiah(order.defaultRates?.roadMoney ?? 0)} />
-          <InfoRow label="Tarif Mitra / Ton" value={formatRupiah(order.defaultRates?.partnerRatePerTon ?? 0)} />
-          <InfoRow label="Uang Gas" value={formatRupiah(order.defaultRates?.gasMoney ?? 0)} />
+          <InfoRow
+            label="Tarif Jual / Ton"
+            value={formatRupiah(order.defaultRates?.salesRatePerTon ?? 0)}
+          />
+          <InfoRow
+            label="Uang Jalan / Rit"
+            value={formatRupiah(order.defaultRates?.roadMoney ?? 0)}
+          />
+          <InfoRow
+            label="Tarif Mitra / Ton"
+            value={formatRupiah(order.defaultRates?.partnerRatePerTon ?? 0)}
+          />
+          <InfoRow
+            label="Uang Gas"
+            value={formatRupiah(order.defaultRates?.gasMoney ?? 0)}
+          />
         </InfoCard>
         <InfoCard title="Ringkasan Transaksi">
-          <InfoRow label="Jumlah Transaksi" value={String(transactions.length)} />
+          <InfoRow
+            label="Jumlah Transaksi"
+            value={String(transactions.length)}
+          />
           <InfoRow label="Total Tonase" value={formatTonnage(totals.tonnage)} />
-          <InfoRow label="Estimasi Customer" value={formatRupiah(totals.customerAmount)} strong />
-          <InfoRow label="Estimasi Mitra" value={formatRupiah(totals.partnerAmount)} strong />
+          <InfoRow
+            label="Estimasi Customer"
+            value={formatRupiah(totals.customerAmount)}
+            strong
+          />
+          <InfoRow
+            label="Estimasi Mitra"
+            value={formatRupiah(totals.partnerAmount)}
+            strong
+          />
         </InfoCard>
       </section>
 
@@ -170,7 +214,9 @@ function TransactionTable({
     <Card>
       <CardHeader>
         <CardTitle>Transaksi Angkutan</CardTitle>
-        <CardDescription>Status invoice dan pembayaran mitra ditampilkan per transaksi.</CardDescription>
+        <CardDescription>
+          Status invoice dan pembayaran mitra ditampilkan per transaksi.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="hidden overflow-x-auto md:block">
@@ -190,14 +236,30 @@ function TransactionTable({
             <TableBody>
               {transactions.map((transaction) => (
                 <TableRow key={transaction.id}>
-                  <TableCell className="font-semibold">{transaction.transactionNumber}</TableCell>
+                  <TableCell className="font-semibold">
+                    {transaction.transactionNumber}
+                  </TableCell>
                   <TableCell>{transaction.truckPlate}</TableCell>
                   <TableCell>{transaction.driverName}</TableCell>
                   <TableCell>{formatDateID(transaction.loadingDate)}</TableCell>
-                  <TableCell className="text-right">{formatTonnage(transaction.tonnage)}</TableCell>
-                  <TableCell><InvoiceBadge transaction={transaction} invoices={invoices} /></TableCell>
-                  <TableCell><PartnerPaymentBadge transaction={transaction} onPartnerPaid={onPartnerPaid} /></TableCell>
-                  <TableCell className="text-right">{formatRupiah(getCustomerAmount(transaction))}</TableCell>
+                  <TableCell className="text-right">
+                    {formatTonnage(transaction.tonnage)}
+                  </TableCell>
+                  <TableCell>
+                    <InvoiceBadge
+                      transaction={transaction}
+                      invoices={invoices}
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <PartnerPaymentBadge
+                      transaction={transaction}
+                      onPartnerPaid={onPartnerPaid}
+                    />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {formatRupiah(getCustomerAmount(transaction))}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -209,17 +271,42 @@ function TransactionTable({
             <div key={transaction.id} className="rounded-lg border p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold">{transaction.transactionNumber}</p>
-                  <p className="text-sm text-muted-foreground">{transaction.truckPlate} · {transaction.driverName}</p>
+                  <p className="font-semibold">
+                    {transaction.transactionNumber}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {transaction.truckPlate} · {transaction.driverName}
+                  </p>
                 </div>
                 <InvoiceBadge transaction={transaction} invoices={invoices} />
               </div>
               <div className="mt-4 space-y-2 text-sm">
-                <InfoRow label="Tanggal Muat" value={formatDateID(transaction.loadingDate)} />
-                <InfoRow label="Rute" value={`${transaction.loadingLocation} -> ${transaction.unloadingLocation}`} />
-                <InfoRow label="Tonase" value={formatTonnage(transaction.tonnage)} />
-                <InfoRow label="Bayar Mitra" value={<PartnerPaymentBadge transaction={transaction} onPartnerPaid={onPartnerPaid} />} />
-                <InfoRow label="Estimasi Customer" value={formatRupiah(getCustomerAmount(transaction))} strong />
+                <InfoRow
+                  label="Tanggal Muat"
+                  value={formatDateID(transaction.loadingDate)}
+                />
+                <InfoRow
+                  label="Rute"
+                  value={`${transaction.loadingLocation} -> ${transaction.unloadingLocation}`}
+                />
+                <InfoRow
+                  label="Tonase"
+                  value={formatTonnage(transaction.tonnage)}
+                />
+                <InfoRow
+                  label="Bayar Mitra"
+                  value={
+                    <PartnerPaymentBadge
+                      transaction={transaction}
+                      onPartnerPaid={onPartnerPaid}
+                    />
+                  }
+                />
+                <InfoRow
+                  label="Estimasi Customer"
+                  value={formatRupiah(getCustomerAmount(transaction))}
+                  strong
+                />
               </div>
             </div>
           ))}
@@ -242,15 +329,21 @@ function WorkflowActions({
     (transaction) => transaction.partnerPaymentStatus !== "PAID",
   ).length;
   const eligibleCount = transactions.filter(
-    (transaction) => transaction.partnerPaymentStatus === "PAID" && !transaction.salesInvoiceId,
+    (transaction) =>
+      transaction.partnerPaymentStatus === "PAID" &&
+      !transaction.salesInvoiceId,
   ).length;
-  const issuedInvoices = invoices.filter((invoice) => invoice.status === "ISSUED");
+  const issuedInvoices = invoices.filter(
+    (invoice) => invoice.status === "ISSUED",
+  );
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Tindakan Selanjutnya</CardTitle>
-        <CardDescription>Aksi mengikuti status transaksi dan invoice yang relevan.</CardDescription>
+        <CardDescription>
+          Aksi mengikuti status transaksi dan invoice yang relevan.
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {unpaidPartnerCount > 0 ? (
@@ -263,8 +356,12 @@ function WorkflowActions({
         {eligibleCount > 0 ? (
           <div className="space-y-3 rounded-md border p-4">
             <div>
-              <p className="font-medium">{eligibleCount} transaksi siap ditagih.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Buat invoice baru dari transaksi yang sudah dibayar ke mitra.</p>
+              <p className="font-medium">
+                {eligibleCount} transaksi siap ditagih.
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Buat invoice baru dari transaksi yang sudah dibayar ke mitra.
+              </p>
             </div>
             <Link href="/invoices/new" className={cn(buttonVariants())}>
               Buat Invoice Penjualan
@@ -275,8 +372,12 @@ function WorkflowActions({
         {issuedInvoices.map((invoice) => (
           <div key={invoice.id} className="space-y-3 rounded-md border p-4">
             <div>
-              <p className="font-medium">Invoice {invoice.invoiceNumber} menunggu pembayaran.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Tandai paid untuk menyelesaikan transaksi terkait.</p>
+              <p className="font-medium">
+                Invoice {invoice.invoiceNumber} menunggu pembayaran.
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Tandai paid untuk menyelesaikan transaksi terkait.
+              </p>
             </div>
             <Button type="button" onClick={() => onInvoicePaid(invoice.id)}>
               Tandai Customer Dibayar
@@ -284,15 +385,26 @@ function WorkflowActions({
           </div>
         ))}
 
-        {unpaidPartnerCount === 0 && eligibleCount === 0 && issuedInvoices.length === 0 ? (
-          <ActionNote title="Tidak ada aksi berikutnya." description="Semua transaksi sedang menunggu invoice lain, cancelled, atau sudah selesai." />
+        {unpaidPartnerCount === 0 &&
+        eligibleCount === 0 &&
+        issuedInvoices.length === 0 ? (
+          <ActionNote
+            title="Tidak ada aksi berikutnya."
+            description="Semua transaksi sedang menunggu invoice lain, cancelled, atau sudah selesai."
+          />
         ) : null}
       </CardContent>
     </Card>
   );
 }
 
-function ActionNote({ title, description }: { title: string; description: string }) {
+function ActionNote({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
   return (
     <div className="rounded-md border border-dashed p-4">
       <p className="font-medium">{title}</p>
@@ -301,9 +413,17 @@ function ActionNote({ title, description }: { title: string; description: string
   );
 }
 
-function AggregateStatusBadge({ status }: { status: ReturnType<typeof deriveAggregateDeliveryOrderStatus> }) {
+function AggregateStatusBadge({
+  status,
+}: {
+  status: ReturnType<typeof deriveAggregateDeliveryOrderStatus>;
+}) {
   if (status === "MIXED") {
-    return <Badge variant="outline" className="text-amber-700">Status Campuran</Badge>;
+    return (
+      <Badge variant="outline" className="text-amber-700">
+        Status Campuran
+      </Badge>
+    );
   }
 
   const labels = {
@@ -316,34 +436,69 @@ function AggregateStatusBadge({ status }: { status: ReturnType<typeof deriveAggr
   return <Badge variant="outline">{labels[status]}</Badge>;
 }
 
-function InvoiceBadge({ transaction, invoices }: { transaction: DeliveryOrderTransaction; invoices: SalesInvoice[] }) {
+function InvoiceBadge({
+  transaction,
+  invoices,
+}: {
+  transaction: DeliveryOrderTransaction;
+  invoices: SalesInvoice[];
+}) {
   if (!transaction.salesInvoiceId) {
     const isEligible = transaction.partnerPaymentStatus === "PAID";
-    return <Badge variant="outline" className={isEligible ? "text-emerald-700" : "text-muted-foreground"}>{isEligible ? "Eligible" : "Belum eligible"}</Badge>;
+    return (
+      <Badge
+        variant="outline"
+        className={isEligible ? "text-emerald-700" : "text-muted-foreground"}
+      >
+        {isEligible ? "Eligible" : "Belum eligible"}
+      </Badge>
+    );
   }
 
-  const invoice = invoices.find((candidate) => candidate.id === transaction.salesInvoiceId);
+  const invoice = invoices.find(
+    (candidate) => candidate.id === transaction.salesInvoiceId,
+  );
   return (
-    <Link href={`/invoices/${invoice?.id ?? transaction.salesInvoiceId}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+    <Link
+      href={`/invoices/${invoice?.id ?? transaction.salesInvoiceId}`}
+      className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+    >
       <FileText />
       {invoice?.invoiceNumber ?? "Invoice"}
     </Link>
   );
 }
 
-function PartnerPaymentBadge({ transaction, onPartnerPaid }: { transaction: DeliveryOrderTransaction; onPartnerPaid: (transactionId: string) => void }) {
+function PartnerPaymentBadge({
+  transaction,
+  onPartnerPaid,
+}: {
+  transaction: DeliveryOrderTransaction;
+  onPartnerPaid: (transactionId: string) => void;
+}) {
   return transaction.partnerPaymentStatus === "PAID" ? (
     <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
       Sudah Dibayar
     </Badge>
   ) : (
-    <Button type="button" variant="outline" size="sm" onClick={() => onPartnerPaid(transaction.id)}>
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      onClick={() => onPartnerPaid(transaction.id)}
+    >
       Tandai Dibayar
     </Button>
   );
 }
 
-function HeaderFact({ icon, value }: { icon?: React.ReactNode; value: string }) {
+function HeaderFact({
+  icon,
+  value,
+}: {
+  icon?: React.ReactNode;
+  value: string;
+}) {
   return (
     <div className="flex items-center gap-2 rounded-md border bg-background px-3 py-2">
       {icon}
@@ -352,7 +507,13 @@ function HeaderFact({ icon, value }: { icon?: React.ReactNode; value: string }) 
   );
 }
 
-function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
+function InfoCard({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <Card>
       <CardHeader>
@@ -363,11 +524,24 @@ function InfoCard({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-function InfoRow({ label, value, strong = false }: { label: string; value?: React.ReactNode; strong?: boolean }) {
+function InfoRow({
+  label,
+  value,
+  strong = false,
+}: {
+  label: string;
+  value?: React.ReactNode;
+  strong?: boolean;
+}) {
   return (
     <div className="flex items-start justify-between gap-4 border-b pb-2 last:border-0 last:pb-0">
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className={cn("max-w-[60%] text-right text-sm", strong ? "font-semibold" : "font-medium")}>
+      <span
+        className={cn(
+          "max-w-[60%] text-right text-sm",
+          strong ? "font-semibold" : "font-medium",
+        )}
+      >
         {value || "-"}
       </span>
     </div>
@@ -375,7 +549,9 @@ function InfoRow({ label, value, strong = false }: { label: string; value?: Reac
 }
 
 function getCustomerAmount(transaction: DeliveryOrderTransaction): number {
-  return transaction.tonnage * transaction.salesRatePerTon + transaction.roadMoney;
+  return (
+    transaction.tonnage * transaction.salesRatePerTon + transaction.roadMoney
+  );
 }
 
 function getTransactionTotals(transactions: DeliveryOrderTransaction[]) {

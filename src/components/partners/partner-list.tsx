@@ -35,14 +35,16 @@ export function PartnerList({ partners }: PartnerListProps) {
     }
 
     window.sessionStorage.removeItem("partner-created");
-    return "Mitra berhasil ditambahkan.";
+    return "Rikoerhasil ditambahkan.";
   });
 
   const filteredPartners = useMemo(
     () => filterPartners(partners, search),
     [partners, search],
   );
-  const activePartnerCount = partners.filter((partner) => partner.isActive).length;
+  const activePartnerCount = partners.filter(
+    (partner) => partner.isActive,
+  ).length;
   const inactivePartnerCount = partners.length - activePartnerCount;
 
   return (
@@ -113,7 +115,10 @@ export function PartnerList({ partners }: PartnerListProps) {
           <TableBody>
             {filteredPartners.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="h-28 text-center text-muted-foreground">
+                <TableCell
+                  colSpan={7}
+                  className="h-28 text-center text-muted-foreground"
+                >
                   Tidak ada mitra yang sesuai dengan pencarian.
                 </TableCell>
               </TableRow>
@@ -208,7 +213,10 @@ function PartnerDetailDialog({
 
           <DetailSection title="Informasi Bank">
             <DetailItem label="Nama Bank" value={partner.bankName} />
-            <DetailItem label="Nomor Rekening" value={partner.bankAccountNumber} />
+            <DetailItem
+              label="Nomor Rekening"
+              value={partner.bankAccountNumber}
+            />
             <DetailItem label="Atas Nama" value={partner.bankAccountHolder} />
           </DetailSection>
 
@@ -247,7 +255,12 @@ function ModalShell({
           <h3 id="partner-modal-title" className="text-lg font-semibold">
             {title}
           </h3>
-          <Button type="button" variant="ghost" size="icon-sm" onClick={onClose}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={onClose}
+          >
             <X />
             <span className="sr-only">Tutup</span>
           </Button>

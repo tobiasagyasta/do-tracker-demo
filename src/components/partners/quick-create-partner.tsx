@@ -45,7 +45,7 @@ export function QuickCreatePartner({
   onCreated,
   triggerRef,
   title = "Tambah Mitra Cepat",
-  description = "Buat Mitra baru dengan data minimum. Profil lengkap dapat dilengkapi lewat halaman Mitra.",
+  description = "Buat Rikoaru dengan data minimum. Profil lengkap dapat dilengkapi lewat halaman Mitra.",
 }: QuickCreatePartnerProps) {
   const createPartner = useDemoStore(selectCreatePartner);
   const titleId = useId();
@@ -64,8 +64,11 @@ export function QuickCreatePartner({
       return;
     }
 
-    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
-    const frame = window.requestAnimationFrame(() => nameInputRef.current?.focus());
+    lastFocusedElementRef.current =
+      document.activeElement as HTMLElement | null;
+    const frame = window.requestAnimationFrame(() =>
+      nameInputRef.current?.focus(),
+    );
 
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
@@ -173,11 +176,19 @@ export function QuickCreatePartner({
             <h3 id={titleId} className="text-lg font-semibold">
               {title}
             </h3>
-            <p id={descriptionId} className="mt-1 text-sm text-muted-foreground">
+            <p
+              id={descriptionId}
+              className="mt-1 text-sm text-muted-foreground"
+            >
               {description}
             </p>
           </div>
-          <Button type="button" variant="ghost" size="icon-sm" onClick={closeDialog}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={closeDialog}
+          >
             <X />
             <span className="sr-only">Tutup</span>
           </Button>
@@ -197,11 +208,16 @@ export function QuickCreatePartner({
               aria-describedby={errors.name ? nameErrorId : undefined}
               className={cn(
                 "mt-2 h-9 w-full rounded-md border bg-background px-3 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/30",
-                errors.name ? "border-destructive focus:border-destructive" : "",
+                errors.name
+                  ? "border-destructive focus:border-destructive"
+                  : "",
               )}
             />
             {errors.name ? (
-              <span id={nameErrorId} className="mt-1 block text-xs text-destructive">
+              <span
+                id={nameErrorId}
+                className="mt-1 block text-xs text-destructive"
+              >
                 {errors.name}
               </span>
             ) : null}
@@ -210,7 +226,9 @@ export function QuickCreatePartner({
           <label className="block text-sm font-medium">
             <span className="flex items-center gap-2">
               Nomor Telepon
-              <span className="text-xs font-normal text-muted-foreground">Opsional</span>
+              <span className="text-xs font-normal text-muted-foreground">
+                Opsional
+              </span>
             </span>
             <input
               value={phone}
@@ -220,8 +238,12 @@ export function QuickCreatePartner({
           </label>
 
           <div className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
-            Perlu data lengkap? Buka {" "}
-            <Link href="/partners/new" className="font-medium text-foreground underline-offset-4 hover:underline" onClick={closeDialog}>
+            Perlu data lengkap? Buka{" "}
+            <Link
+              href="/partners/new"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+              onClick={closeDialog}
+            >
               halaman tambah Mitra lengkap
             </Link>
             .

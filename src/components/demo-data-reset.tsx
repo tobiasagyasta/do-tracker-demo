@@ -16,8 +16,13 @@ export function DemoDataReset() {
   }
 
   return (
-    <Button type="button" variant="outline" size="sm" onClick={handleResetDemoData}>
-      Reset Demo Data
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      onClick={handleResetDemoData}
+    >
+      Reset
     </Button>
   );
 }
